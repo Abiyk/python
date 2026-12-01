@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+
+<body bgcolor="lightblue">
+<center>
+
+<h2>Student Registration Form</h2>
+
+<form method="POST" action="">
+
+Name:
+<input type="text" name="name"><br><br>
+
+Email:
+<input type="text" name="email"><br><br>
+
+Password:
+<input type="password" name="password"><br><br>
+
+Age:
+<input type="number" name="age"><br><br>
+
+Gender:
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+<br><br>
+
+Course:
+<select name="course">
+    <option value="">Select Course</option>
+    <option>MCA</option>
+    <option>Mcom</option>
+    <option>M.tech</option>
+    <option>BCA</option>
+</select>
+<br><br>
+
+Hobbies:
+<input type="checkbox" name="hobby[]" value="Reading"> Reading
+<input type="checkbox" name="hobby[]" value="Sports"> Sports
+<input type="checkbox" name="hobby[]" value="Music"> Music
+<input type="checkbox" name="hobby[]" value="Others"> Others
+<br><br>
+
+Address:<br>
+<textarea name="address" rows="4" cols="30"></textarea>
+<br><br>
+
+Date of Birth:
+<input type="date" name="dob">
+<br><br>
+
+<input type="submit" name="submit" value="Register">
+<input type="reset" value="Clear">
+
+</form>
+
+<?php
+
+if(isset($_POST['submit']))
+{
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+    $age = $_POST['age'];
+    $dob = $_POST['dob'];
+    $course = $_POST['course'];
+    $address = $_POST['address'];
+    $gender = isset($_POST['gender']) ? $_POST['gender'] : "";
+    $hobby = isset($_POST['hobby']) ? $_POST['hobby'] : array();
+
+    $msg = "";
+
+    if($name == "")
+        $msg .= "Enter your name\n";
+
+    if($email == "")
+        $msg .= "Enter your email\n";
+
+    if($password == "")
+        $msg .= "Enter your password\n";
+
+    if($age == "")
+        $msg .= "Enter your age\n";
+
+    if($dob == "")
+        $msg .= "Enter your date of birth\n";
+
+    if($course == "")
+        $msg .= "Select your course\n";
+
+    if($gender == "")
+        $msg .= "Select your gender\n";
+
+    if($address == "")
+        $msg .= "Enter your address\n";
+
+    if(empty($hobby))
+        $msg .= "Select at least one hobby\n";
+
+    if($msg != "")
+    {
+        echo "<script>alert(" . json_encode($msg) . ");</script>";
+    }
+    else
+    {
+        echo "<h3>Successfully Registered!</h3>";
+        echo "Name: " . htmlspecialchars($name) . "<br>";
+        echo "Email: " . htmlspecialchars($email) . "<br>";
+        echo "Age: " . htmlspecialchars($age) . "<br>";
+        echo "Gender: " . htmlspecialchars($gender) . "<br>";
+        echo "Course: " . htmlspecialchars($course) . "<br>";
+        echo "Hobbies: " . htmlspecialchars(implode(", ", $hobby)) . "<br>";
+        echo "Address: " . htmlspecialchars($address) . "<br>";
+        echo "Date of Birth: " . htmlspecialchars($dob);
+    }
+}
+
+?>
+
+</center>
+</body>
+</html>
