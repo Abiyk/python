@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Electricity Bill Calculator</title>
+</head>
+<body>
+
+<table border="1">
+<tr>
+<th>CONSUMED UNITS</th>
+<th>RATE PER UNIT</th>
+</tr>
+<tr>
+<td>Up to 100</td>
+<td>Rs. 1.50</td>
+</tr>
+<tr>
+<td>101 - 200</td>
+<td>Rs. 2.50</td>
+</tr>
+<tr>
+<td>201 - 300</td>
+<td>Rs. 4.00</td>
+</tr>
+<tr>
+<td>Above 300</td>
+<td>Rs. 5.00</td>
+</tr>
+</table>
+
+<form method="post" action="">
+    Consumed Units:
+    <input type="number" name="units" required min="0">
+    <button type="submit">Calculate Bill</button>
+</form>
+
+<?php
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    $cu = (int)($_POST['units'] ?? 0);
+    $bill = 0;
+
+    echo "<br>Consumed Units: " . $cu;
+
+    if ($cu <= 100) {
+        $bill = $cu * 1.50;
+    }
+    elseif ($cu <= 200) {
+        $bill = (100 * 1.50) + (($cu - 100) * 2.50);
+    }
+    elseif ($cu <= 300) {
+        $bill = (100 * 1.50) + (100 * 2.50) + (($cu - 200) * 4.00);
+    }
+    else {
+        $bill = (100 * 1.50) + (100 * 2.50) + (100 * 4.00) + (($cu - 300) * 5.00);
+    }
+
+    echo "<br>Total Electricity Bill = Rs. " . number_format($bill, 2);
+}
+?>
+
+</body>
+</html>
